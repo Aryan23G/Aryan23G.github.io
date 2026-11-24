@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#14161a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Session Hub</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-head">
+      <span class="brand">Session Hub</span>
+      <span class="conn" id="conn" title="Live connection"></span>
+    </div>
+    <form class="search" id="searchForm" role="search">
+      <input id="searchInput" type="search" placeholder="Search all history" aria-label="Search all history">
+    </form>
+    <nav class="session-list" id="sessionList" aria-label="Sessions"></nav>
+    <div class="side-foot">
+      <button class="btn primary wide" id="newBtn" type="button">+ New session</button>
+      <div class="side-actions">
+        <button class="link" id="notifyBtn" type="button">Enable notifications</button>
+        <form method="post" action="/logout"><button class="link" type="submit">Log out</button></form>
+      </div>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn menu" id="menuBtn" type="button" aria-label="Sessions">☰</button>
+      <div class="title">
+        <h1 id="title">All activity</h1>
+        <span class="subtitle" id="subtitle"></span>
+      </div>
+      <div class="tabs" id="tabs" hidden>
+        <button type="button" class="tab active" data-tab="chat">Chat</button>
+        <button type="button" class="tab" data-tab="term">Terminal</button>
+      </div>
+      <button class="btn ghost danger" id="stopBtn" type="button" hidden>Stop</button>
+    </header>
+
+    <section class="pane" id="chatPane">
+      <div class="messages" id="messages" aria-live="polite"></div>
+    </section>
+
+    <section class="pane term" id="termPane" hidden>
+      <pre class="screen" id="screen"></pre>
+      <div class="keys">
+        <button type="button" data-keys="Enter">Enter</button>
+        <button type="button" data-keys="Escape">Esc</button>
+        <button type="button" data-keys="Up">↑</button>
+        <button type="button" data-keys="Down">↓</button>
+        <button type="button" data-keys="Tab">Tab</button>
+        <button type="button" data-keys="1">1</button>
+        <button type="button" data-keys="2">2</button>
+        <button type="button" data-keys="3">3</button>
+        <button type="button" data-keys="C-c">Ctrl-C</button>
+      </div>
+      <form class="type-row" id="typeForm">
+        <input id="typeInput" placeholder="Type into the terminal (Enter is pressed after)" autocomplete="off">
+        <button class="btn" type="submit">Type</button>
+      </form>
+    </section>
+
+    <form class="composer" id="composer">
+      <select id="toSelect" aria-label="Recipient" hidden></select>
+      <textarea id="input" rows="1" placeholder="Message" aria-label="Message"></textarea>
+      <button class="btn primary" type="submit" id="sendBtn">Send</button>
+    </form>
+  </main>
+</div>
+
+<dialog id="newDialog">
+  <form method="dialog" id="newForm" class="dialog-form">
+    <h2>New session</h2>
+    <label>Name <input name="name" required pattern="[a-z0-9][a-z0-9_\-]{0,39}" placeholder="frontend" autocomplete="off"></label>
+    <label>Working directory <input name="cwd" placeholder="~/code/my-project" autocomplete="off"></label>
+    <label>What it's for <input name="description" placeholder="Optional one-liner" autocomplete="off"></label>
+    <label>First prompt <textarea name="prompt" rows="3" placeholder="Optional"></textarea></label>
+    <p class="error" id="newError" hidden></p>
+    <div class="dialog-actions">
+      <button class="btn ghost" value="cancel" formnovalidate type="submit">Cancel</button>
+      <button class="btn primary" value="ok" type="submit">Start</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="/app.js" type="module"></script>
+</body>
+</html>

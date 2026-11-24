@@ -1,0 +1,22 @@
+{
+  "name": "session-hub",
+  "version": "0.1.0",
+  "description": "Run and talk to many Claude Code sessions from your browser or phone. tmux for process control, Claude Code channels for push delivery, Postgres for permanent history.",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "session-hub": "src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/cli.js serve",
+    "test": "node test/smoke.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "pg": "^8.12.0",
+    "zod": "^3.23.8"
+  }
+}
