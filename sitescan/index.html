@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://*.workers.dev; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>SiteScan — Website Security Check</title>
+<meta name="description" content="Paste a website address and get a plain-English security report: HTTPS, security headers, CSP, cookies, mixed content and exposed keys.">
+<meta name="theme-color" content="#04050A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Outfit:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="config.js" defer></script>
+<script src="app.js" type="module"></script>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../">← Aryan Gupta</a>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="kicker">// SiteScan</p>
+    <h1>Check a website’s security <span class="glow">before you ship it.</span></h1>
+    <p class="lede">Paste a link. SiteScan loads the page the way a visitor’s browser would and reports what an attacker would notice first, with a fix for each issue.</p>
+
+    <form id="scan-form" class="scan-form" autocomplete="off">
+      <label for="url" class="sr-only">Website address</label>
+      <input id="url" name="url" type="text" inputmode="url" spellcheck="false" placeholder="example.com" required>
+      <button id="scan-btn" type="submit">Scan</button>
+    </form>
+    <p class="fineprint">Passive checks only: one normal page visit, the http:// version and <code>/.well-known/security.txt</code>. Nothing is attacked, guessed or stored.</p>
+  </section>
+
+  <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+
+  <section id="report" class="report" hidden>
+    <div class="summary">
+      <div class="grade" id="grade" aria-label="Grade"></div>
+      <div class="summary-text">
+        <p class="scanned" id="scanned"></p>
+        <p class="score" id="score"></p>
+        <ul class="counts" id="counts"></ul>
+        <div class="report-actions">
+          <button type="button" id="copy-link" class="ghost">Copy link to report</button>
+          <button type="button" id="download" class="ghost">Download JSON</button>
+        </div>
+      </div>
+    </div>
+    <div class="filters" role="group" aria-label="Show">
+      <button type="button" class="chip active" data-filter="issues">Issues</button>
+      <button type="button" class="chip" data-filter="all">Everything</button>
+      <button type="button" class="chip" data-filter="pass">Passed</button>
+    </div>
+    <div id="findings"></div>
+  </section>
+
+  <section class="about">
+    <h2>What it checks</h2>
+    <div class="grid">
+      <div><h3>Transport</h3><p>HTTPS, the redirect from http://, HSTS.</p></div>
+      <div><h3>Headers</h3><p>CSP quality, clickjacking protection, nosniff, Referrer-Policy, Permissions-Policy, version leaks, risky CORS.</p></div>
+      <div><h3>Cookies</h3><p>Secure, HttpOnly and SameSite flags.</p></div>
+      <div><h3>Page content</h3><p>Mixed content, insecure forms, third-party scripts without SRI, outdated jQuery/AngularJS, API keys in the source.</p></div>
+    </div>
+    <p class="fineprint">A good grade means the basics are in place, not that a site is secure. Server-side bugs need a real code review or penetration test.</p>
+  </section>
+</main>
+
+<template id="finding-tpl">
+  <details class="finding">
+    <summary><span class="sev"></span><span class="title"></span><span class="cat"></span></summary>
+    <div class="body">
+      <p class="detail"></p>
+      <ul class="items"></ul>
+      <p class="fix"><b>Fix:</b> <span></span></p>
+    </div>
+  </details>
+</template>
+</body>
+</html>

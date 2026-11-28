@@ -1,0 +1,12 @@
+{
+  "name": "sitescan",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Paste a URL, get a passive security report: HTTPS, headers, CSP, cookies, mixed content, exposed keys.",
+  "type": "module",
+  "scripts": {
+    "dev": "node dev-server.mjs",
+    "test": "node --test test/*.test.js",
+    "deploy": "npx wrangler@4 deploy"
+  }
+}

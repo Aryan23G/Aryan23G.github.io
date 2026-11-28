@@ -1,0 +1,16 @@
+name = "sitescan"
+main = "worker/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Only your site may call the API from a browser. Add more origins comma-separated.
+ALLOWED_ORIGINS = "https://aryan23g.github.io"
+
+# Per-IP rate limit: 10 scans per 60 seconds.
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 10
+  period = 60
