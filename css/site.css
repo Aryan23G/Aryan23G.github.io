@@ -245,7 +245,7 @@ section h2 em{font-style:normal;color:var(--neon);text-shadow:0 0 24px rgba(0,24
 @media(max-width:860px){.proj-grid{grid-template-columns:1fr}.proj.feature{grid-template-columns:1fr;padding:2rem}}
 
 /* ---------- skills ---------- */
-.skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem}
 .module{padding:1.6rem}
 .module h3{font-family:var(--mono);font-size:.62rem;font-weight:400;letter-spacing:.22em;text-transform:uppercase;color:var(--magenta);margin-bottom:.4rem}
 .module .meter{height:2px;background:var(--line);margin-bottom:1.1rem;overflow:hidden}
