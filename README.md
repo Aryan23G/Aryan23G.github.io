@@ -7,6 +7,7 @@ Static site, no build step needed to deploy:
 - `index.html`: content
 - `css/site.css`: deep-space HUD theme
 - `js/site.js`: Three.js planet, tsParticles starfield, Motion micro-interactions
+- `js/intro-video.js` + `media/intro.mp4`: the intro video in the hero (plays muted until "Play with sound" is clicked)
 - `vendor/libs.js`: tree-shaken bundle of three, motion, @tsparticles (source in `vendor/libs.src.js`)
 - `resume/Aryan_Gupta_Resume.pdf`, built from `resume/resume.html` with `node resume/build-pdf.cjs`
 - `querypilot/`: QueryPilot, browser-only text-to-SQL analytics (live demo + source, tests and eval; see its README)

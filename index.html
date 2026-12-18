@@ -43,6 +43,7 @@
 <header class="hero" id="top">
   <canvas id="planet" aria-label="Interactive 3D planet. Drag to spin it." role="img"></canvas>
   <div class="hero-inner">
+   <div class="hero-copy">
     <p class="callsign reveal">// Ground control to Aryan <span class="live">Signal live</span></p>
     <h1 aria-label="Keeping systems in stable orbit."><span class="split">Keeping systems in stable <span class="glow">orbit.</span></span></h1>
     <p class="sub reveal">
@@ -61,6 +62,15 @@
       <div><b data-count="80" data-suffix="+">80+</b><span>Catalog forms reviewed</span></div>
       <div><b data-count="100" data-suffix="%">100%</b><span>Uptime through migration</span></div>
     </div>
+   </div>
+
+    <!-- Intro video: Aryan speaking to camera. File lives at media/intro.mp4 -->
+    <figure class="transmission hud reveal" aria-label="Intro video from Aryan">
+      <figcaption class="tx-label"><span class="tx-dot"></span>Incoming transmission</figcaption>
+      <video id="intro-video" src="media/intro.mp4" autoplay muted loop playsinline preload="metadata"></video>
+      <button id="intro-sound" class="tx-btn" type="button">&#9654; Play with sound</button>
+      <p id="intro-missing" class="tx-missing" hidden>Transmission loading&hellip;<br><small>add media/intro.mp4</small></p>
+    </figure>
   </div>
   <p class="drag-hint"><b>◀ Drag ▶</b> to spin the planet</p>
 </header>
@@ -297,5 +307,6 @@
 </footer>
 
 <script type="module" src="js/site.js"></script>
+<script src="js/intro-video.js" defer></script>
 </body>
 </html>
